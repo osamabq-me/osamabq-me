@@ -392,9 +392,11 @@ function header(t, _d, mode) {
 <g class="rise" style="animation-delay:.08s"><text x="40" y="104" font-family="${SANS}" font-size="38" font-weight="650" letter-spacing="-0.5" fill="${t.ink}">${esc(config.name)}</text></g>
 ${taglineSvg}
 <line x1="40" y1="${divY}" x2="${textR}" y2="${divY}" stroke="${t.border}"/>
-<g class="rise" style="animation-delay:.24s"><text x="40" y="${divY + 24}" font-family="${MONO}" font-size="10.5" letter-spacing="1.3" fill="${t.muted}">${esc((config.location || "").toUpperCase())}</text>
-${status ? `<circle cx="44" cy="${divY + 44.5}" r="3.5" fill="#22c55e"/><circle class="pulse" cx="44" cy="${divY + 44.5}" r="3.5" fill="#22c55e"/><text x="56" y="${divY + 48}" font-family="${MONO}" font-size="10.5" letter-spacing="1.3" fill="${t.ink}">${esc(status.toUpperCase())}</text>` : ""}</g>`;
-  return svg(h, t, art + text, `${config.name}. ${config.tagline} ${config.subline || ""}`);
+<g class="rise" style="animation-delay:.24s">
+  <text x="40" y="${divY + 24}" font-family="${MONO}" font-size="10.5" letter-spacing="1.3" fill="${t.muted}">${esc((config.location || "").toUpperCase())}</text>
+  ${status ? `<circle cx="${dotX}" cy="${divY + 20.5}" r="3.5" fill="#22c55e"/><circle class="pulse" cx="${dotX}" cy="${divY + 20.5}" r="3.5" fill="#22c55e"/><text x="${dotX + 12}" y="${divY + 24}" font-family="${MONO}" font-size="10.5" letter-spacing="1.3" fill="${t.ink}">${esc(status.toUpperCase())}</text>` : ""}
+</g>`;
+return svg(h, t, art + text, `${config.name}. ${config.tagline} ${config.subline || ""}`);
 }
 
 // Logos come from Simple Icons (CC0), baked into scripts/icons.json so the
